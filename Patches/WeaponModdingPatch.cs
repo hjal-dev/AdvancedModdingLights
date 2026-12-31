@@ -1,4 +1,4 @@
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using UnityEngine;
 using SPT_AdvancedModdingLights.Utils;
@@ -132,16 +132,6 @@ namespace SPT_AdvancedModdingLights.Patches
                 float rotationY = Settings.DirectionalLightRotationY.Value;
                 dirLight.rotation = Quaternion.Euler(rotationX, rotationY, 0f);
             }
-
-            Transform lights = FindLight(screen, "Lights");
-            if (lights != null)
-            {
-                foreach (Transform child in lights)
-                {
-                    StoreOriginalSettings(child);
-                    UpdateLight(child);
-                }
-            }
         }
 
         private static void DisableLights(GameObject screen)
@@ -152,15 +142,6 @@ namespace SPT_AdvancedModdingLights.Patches
             if (dirLight != null)
             {
                 RestoreOriginalSettings(dirLight);
-            }
-
-            Transform lights = FindLight(screen, "Lights");
-            if (lights != null)
-            {
-                foreach (Transform child in lights)
-                {
-                    RestoreOriginalSettings(child);
-                }
             }
         }
 
@@ -239,48 +220,6 @@ namespace SPT_AdvancedModdingLights.Patches
                     light.range = settings.Range;
                 }
                 lightTransform.rotation = Quaternion.Euler(settings.Rotation);
-            }
-        }
-
-        private static void UpdateLight(Transform light)
-        {
-            Light[] lights = light.GetComponentsInChildren<Light>();
-            switch (light.name)
-            {
-                case "Cold Light (9)":
-                    foreach (Light l in lights)
-                        l.shadows = LightShadows.None;
-                    break;
-
-                case "AngleLight_2":
-                    foreach (Light l in lights)
-                    {
-                        l.shadows = LightShadows.None;
-                        l.intensity = 1f;
-                        l.range = 2f;
-                    }
-                    break;
-
-                case "Cold Light (4)":
-                    foreach (Light l in lights)
-                    {
-                        l.shadows = LightShadows.None;
-                        l.intensity = 1.7f;
-                    }
-                    break;
-
-                case "Cold Light (6)":
-                    foreach (Light l in lights)
-                    {
-                        l.shadows = LightShadows.None;
-                        l.intensity = 0.5f;
-                        l.range = 0.8f;
-                    }
-                    break;
-
-                default:
-                    light.gameObject.SetActive(false);
-                    break;
             }
         }
 

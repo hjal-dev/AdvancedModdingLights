@@ -15,6 +15,7 @@ A BepInEx client plugin for SPT (Single Player Tarkov) that improves the lightin
 
 | Mod version | SPT version |
 | --- | --- |
+| 3.0.0 | 5.0.x |
 | 2.0.0 | 4.1.x |
 | 1.0.0 | 3.x |
 
@@ -36,7 +37,7 @@ Access settings through the Configuration Manager (F12 in-game):
 
 ## Building
 
-The project is an SDK-style `netstandard2.1` library that references the game, BepInEx and SPT assemblies straight from an SPT 4.1 install. It defaults to `E:\SPT 4.1`. Point it at your own install with:
+The project is an SDK-style `net10.0` library that references the game, BepInEx and SPT assemblies straight from an SPT 5.0 install that has been started at least once. It defaults to `E:\SPT 5.0`. Point it at your own install with:
 
 ```
 dotnet build -c Release -p:SPTPath="C:\path\to\SPT"
@@ -46,8 +47,8 @@ The DLL ends up in `bin/Release/`.
 
 ## Requirements
 
-- SPT 4.1.x
-- BepInEx 5.x (ships with SPT)
+- SPT 5.0.x
+- BepInEx 6 (ships with SPT)
 
 ## License
 
@@ -56,6 +57,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Credits
 
 - **MoxoPixel** - original mod (© 2025)
-- **Hj** - SPT 4.1 update
+- **Hj** - SPT 4.1 and 5.0 updates
 
 Feel free to modify and distribute, just give credit where it's due! 🎯

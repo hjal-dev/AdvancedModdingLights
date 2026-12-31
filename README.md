@@ -37,10 +37,10 @@ Access settings through the Configuration Manager (F12 in-game):
 
 ## Building
 
-The project is an SDK-style `net10.0` library that references the game, BepInEx and SPT assemblies straight from an SPT 5.0 install that has been started at least once. It defaults to `E:\SPT 5.0`. Point it at your own install with:
+You need the .NET 10 SDK. The game, BepInEx and SPT references come from NuGet, so you don't need an SPT install to build:
 
 ```
-dotnet build -c Release -p:SPTPath="C:\path\to\SPT"
+dotnet build -c Release
 ```
 
 The DLL ends up in `bin/Release/`.
